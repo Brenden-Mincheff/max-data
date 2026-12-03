@@ -1,0 +1,19 @@
+#LIST OF RIVER GAUGES AND DATA FETCH
+import requests
+
+gauge_ids = ["SACC1", "VONC1", "FMWC1", "TISC1", "CLAC1", "CLSC1", "RVBC1","PATC1","VNSC1", "MOSC1","SAMC1","MDSC1","MHBC1","MCNC1","MSGC1","TRCC1","FARC1","MRYC1","GRIC1","YWPC1","FBLC1","NCOC1","APCC1","SHEC1","NVRC1", "BRWC1","CEMC1","WOOC1","HEAC1","GUEC1","HOPC1","CLKC1","OBBC1","WWBC1","POHC1","HPIC1","THTC1"]  # Selected river gauges
+
+for gauge_id in gauge_ids:
+    url = f"https://api.water.noaa.gov/nwps/v1/gauges/{gauge_id}"
+    response = requests.get(url, headers={"accept": "application/json"})
+    response.raise_for_status()
+
+    gauge = response.json()
+    observed = gauge["status"]["observed"]
+
+    print(
+        gauge["lid"],
+        "|", gauge["name"],
+        "|", observed["floodCategory"],
+        "|", observed["primary"], observed["primaryUnit"]
+    )
