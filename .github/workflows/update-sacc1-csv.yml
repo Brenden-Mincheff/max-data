@@ -24,13 +24,13 @@ jobs:
       - name: Install Python dependency
         run: python -m pip install requests
 
-        - name: List repository files
+      - name: Show files Actions checked out
         run: |
           pwd
-          ls -la
+          find . -maxdepth 3 -type f
 
       - name: Generate CSV
-        run: python SACC1_data_ft.py
+        run: python ./SACC1-data-ft.py
 
       - name: Commit updated CSV
         run: |
