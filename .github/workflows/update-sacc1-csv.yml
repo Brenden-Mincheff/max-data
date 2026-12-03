@@ -2,7 +2,7 @@ name: Update SACC1 CSV
 
 on:
   schedule:
-    - cron: "02,32 * * * *"
+    - cron: "2,32 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         run: python -m pip install requests
 
       - name: Generate CSV
-        run: SACC1_data_ft.py
+        run: python SACC1_data_ft.py
 
       - name: Commit updated CSV
         run: |
