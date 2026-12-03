@@ -2,7 +2,7 @@ name: Update SACC1 CSV
 
 on:
   schedule:
-    - cron: "02 32 * * * *"
+    - cron: "02, 32 * * * *"
   workflow_dispatch:
 
 permissions:
