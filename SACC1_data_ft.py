@@ -6,14 +6,19 @@ GAUGE_ID = "SACC1"
 URL = f"https://api.water.noaa.gov/nwps/v1/gauges/{GAUGE_ID}/stageflow"
 
 # These columns stay in this exact order for MAX.
-OFFSETS_HOURS = [-24, -18, -12, -6, 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 92, 96]
+OFFSETS_HOURS = [
+    -24, -18, -12, -6, 0, 6, 12, 18, 24, 30, 36,
+    42, 48, 54, 60, 66, 72, 78, 84, 92, 96
+]
 
 # A target can match a data point within 2 hours.
 TOLERANCE_HOURS = 2
 
 
 def parse_utc(value):
-    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    return datetime.fromisoformat(
+        value.replace("Z", "+00:00")
+    ).astimezone(timezone.utc)
 
 
 def get_stage_points(series):
@@ -90,7 +95,7 @@ for offset in OFFSETS_HOURS:
 
     values.append("" if stage == "" else f"{stage:.2f}")
 
-# This fixed filename is the CSV that Excel will fetch from GitHub.
+# Fixed CSV filename: this is the file Excel will fetch.
 filename = "SACC1_stage.csv"
 
 with open(filename, "w", newline="", encoding="utf-8") as csv_file:
