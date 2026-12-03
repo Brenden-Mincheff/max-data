@@ -144,13 +144,13 @@ def add_placemarks(features, shape, label, value_field):
     return "".join(placemarks)
 
 observed_features = query_layer(0)
-forecast_features = query_layer(2)
+forecast_features = query_layer(4)
 
 observed_marks = add_placemarks(
     observed_features, "circle", "Observed", "forecast"
 )
 forecast_marks = add_placemarks(
-    forecast_features, "square", "48-hour forecast", "forecast"
+    forecast_features, "square", "96-hour forecast", "forecast"
 )
 
 #BUILDING THE KMZ FILES
@@ -195,7 +195,7 @@ export_kmz(
 
 export_kmz(
     "site/CNRFC_forecast.kmz",
-    "CNRFC 48-hour Forecast",
+    "CNRFC 96-hour Forecast",
     "square",
     forecast_marks,
 )
