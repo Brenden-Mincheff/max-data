@@ -208,7 +208,7 @@ row = {
 }
 
 # TEST MODE TOGGLE HERE
-TEST_MODE = True
+TEST_MODE = False
 
 # Example test values: replace with the stages/flows you want to display.
 forecast_overrides = {
