@@ -25,4 +25,4 @@ jobs:
         env:
           UPLOAD_URL: ${{ secrets.UPLOAD_URL }}
           UPLOAD_TOKEN: ${{ secrets.UPLOAD_TOKEN }}
-        run: python generate_csv.py
+        run: python generate_RIVER_DATA.py
