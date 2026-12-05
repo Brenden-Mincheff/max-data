@@ -1,6 +1,9 @@
 import csv
 import requests
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Los_Angeles")
 
 GAUGE_ID = "SACC1"
 BASE_URL = f"https://api.water.noaa.gov/nwps/v1/gauges/{GAUGE_ID}"
@@ -62,9 +65,14 @@ def parse_time(value):
 
 
 def csv_time(value):
-    """Format an API timestamp consistently for the CSV."""
+    """Format an API timestamp as abbreviated weekday and Pacific local time."""
     dt = parse_time(value) if isinstance(value, str) else value
-    return dt.isoformat(timespec="seconds").replace("+00:00", "Z") if dt else ""
+    if not dt:
+        return ""
+
+    local_dt = dt.astimezone(PACIFIC)
+    time_text = local_dt.strftime("%I:%M %p").lstrip("0")
+    return f"{local_dt.strftime('%a')} {time_text}"
 
 
 def usable_number(value):
