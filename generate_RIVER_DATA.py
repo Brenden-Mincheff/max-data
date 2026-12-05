@@ -20,6 +20,7 @@ headers = [
     "Major Flood Level",
     "OBS Time",
     "OBS Stage Code",
+    "OBS STAGE VALUE",
     "OBS Stage Description",
     "OBS FLOW VALUE",
     "Crest Time",
@@ -194,6 +195,8 @@ row = {
     "OBS Stage Code": obs_code,
     "OBS Stage Description": obs_description,
     "OBS FLOW VALUE": obs_flow,
+    "OBS STAGE VALUE": obs_stage,
+   
 }
 
 # TEST MODE TOGGLE HERE
