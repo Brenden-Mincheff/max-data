@@ -1,4 +1,4 @@
-name: Update SACC1 Full Guage Data
+name: Update CNRFC Gauge Data
 
 on:
   schedule:
