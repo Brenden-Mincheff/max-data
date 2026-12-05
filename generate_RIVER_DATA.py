@@ -275,18 +275,20 @@ with open(filename, "w", newline="", encoding="utf-8") as csvfile:
 
 import os
 import shutil
+from datetime import datetime, timezone
 
 os.makedirs("public", exist_ok=True)
 
-# Keep the timestamped file and also write a stable-name copy.
-timestamped_path = os.path.join("public", filename)
+filename_timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_UTC")
+filename = f"CNRFC_data_{filename_timestamp}.csv"
 
+timestamped_path = os.path.join("public", filename)
 with open(timestamped_path, "w", newline="", encoding="utf-8") as csvfile:
     writer = csv.DictWriter(csvfile, fieldnames=headers, extrasaction="ignore")
     writer.writeheader()
     writer.writerow(row)
 
-latest_path = os.path.join("public", "SACC1_latest.csv")
+latest_path = os.path.join("public", "CNRFC_data_latest.csv")
 shutil.copyfile(timestamped_path, latest_path)
 
 print(f"Created {timestamped_path}")
