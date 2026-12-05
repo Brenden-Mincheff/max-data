@@ -1,0 +1,28 @@
+name: Update and send river gauge CSV
+
+on:
+  schedule:
+    - cron: "3,33 * * * *" # Every hour, at minute 17 UTC
+  workflow_dispatch:
+
+jobs:
+  generate-and-upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependency
+        run: python -m pip install requests
+
+      - name: Generate CSV and upload it
+        env:
+          UPLOAD_URL: ${{ secrets.UPLOAD_URL }}
+          UPLOAD_TOKEN: ${{ secrets.UPLOAD_TOKEN }}
+        run: python generate_csv.py
