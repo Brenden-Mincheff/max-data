@@ -274,24 +274,20 @@ with open(filename, "w", newline="", encoding="utf-8") as csvfile:
     writer.writerow(row)
 
 import os
+import shutil
 
-print(f"Created {filename}")
+os.makedirs("public", exist_ok=True)
 
-# Upload the CSV to your receiving service.
-upload_url = os.environ["UPLOAD_URL"]
-upload_token = os.environ.get("UPLOAD_TOKEN")
+# Keep the timestamped file and also write a stable-name copy.
+timestamped_path = os.path.join("public", filename)
 
-headers = {}
-if upload_token:
-    headers["Authorization"] = f"Bearer {upload_token}"
+with open(timestamped_path, "w", newline="", encoding="utf-8") as csvfile:
+    writer = csv.DictWriter(csvfile, fieldnames=headers, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerow(row)
 
-with open(filename, "rb") as csv_file:
-    response = requests.post(
-        upload_url,
-        headers=headers,
-        files={"file": (filename, csv_file, "text/csv")},
-        timeout=60,
-    )
+latest_path = os.path.join("public", "SACC1_latest.csv")
+shutil.copyfile(timestamped_path, latest_path)
 
-response.raise_for_status()
-print(f"Upload successful: HTTP {response.status_code}")
+print(f"Created {timestamped_path}")
+print(f"Created {latest_path}")
