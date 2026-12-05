@@ -6,6 +6,8 @@ GAUGE_ID = "SACC1"
 BASE_URL = f"https://api.water.noaa.gov/nwps/v1/gauges/{GAUGE_ID}"
 TIMEOUT = 30
 
+# TEST MODE TOGGLE LINE 200
+
 # Fields listed in the requested CSV format.
 headers = [
     "LocationID",
@@ -194,9 +196,31 @@ row = {
     "OBS FLOW VALUE": obs_flow,
 }
 
+# TEST MODE TOGGLE HERE
+TEST_MODE = True
+
+# Example test values: replace with the stages/flows you want to display.
+forecast_overrides = {
+    6:  {"stage": 7.0, "flow": 3400},
+    12: {"stage": 11.1, "flow": 3800},
+    18: {"stage": 17.8, "flow": 3650},
+    24: {"stage": 23.5, "flow": 3650},
+    30: {"stage": 35.4, "flow": 3650},
+    36: {"stage": 36.4, "flow": 3650},
+    48: {"stage": 0.0, "flow": 3650},
+}
+
+if TEST_MODE:
+    for offset, values in forecast_overrides.items():
+        target_time = obs_time + timedelta(hours=offset)
+        forecast_by_time[target_time] = {
+            "validTime": csv_time(target_time),
+            "primary": values.get("stage"),
+            "secondary": values.get("flow"),
+        }
 # Find the forecast crest from available forecast stages.
 forecast_with_stages = []
-for dt, item in forecast_records:
+for dt, item in forecast_by_time.items():
     stage = usable_number(item.get("primary"))
     if stage != "":
         forecast_with_stages.append((dt, item, stage))
