@@ -215,11 +215,11 @@ forecast_overrides = {
     6:  {"stage": 7.0, "flow": 3400},
     12: {"stage": 11.1, "flow": 3800},
     18: {"stage": 17.8, "flow": 3650},
-    24: {"stage": 23.5, "flow": 3650},
-    30: {"stage": 35.4, "flow": 3650},
-    36: {"stage": 36.4, "flow": 3650},
-    42: {"stage": 50.1, "flow": 3650},
-    48: {"stage": 5.0, "flow": 3650},
+    24: {"stage": 27.5, "flow": 3650},
+    30: {"stage": 33.5, "flow": 3650},
+    36: {"stage": 35.4, "flow": 3650},
+    42: {"stage": 36.4, "flow": 3650},
+    48: {"stage": 1.0, "flow": 3650},
 }
 
 if TEST_MODE:
