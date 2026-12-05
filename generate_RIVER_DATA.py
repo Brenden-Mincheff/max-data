@@ -71,7 +71,7 @@ def csv_time(value):
         return ""
 
     local_dt = dt.astimezone(PACIFIC)
-    time_text = local_dt.strftime("%I:%M %p").lstrip("0")
+    time_text = local_dt.strftime("%I %p").lstrip("0")
     return f"{local_dt.strftime('%a')} {time_text}"
 
 
