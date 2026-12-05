@@ -1,4 +1,4 @@
-name: Update SACC1 CSV
+name: Update SACC1 Full Guage Data
 
 on:
   schedule:
