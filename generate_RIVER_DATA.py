@@ -207,7 +207,7 @@ forecast_overrides = {
     24: {"stage": 23.5, "flow": 3650},
     30: {"stage": 35.4, "flow": 3650},
     36: {"stage": 36.4, "flow": 3650},
-    48: {"stage": 0.0, "flow": 3650},
+    48: {"stage": 50.0, "flow": 3650},
 }
 
 if TEST_MODE:
