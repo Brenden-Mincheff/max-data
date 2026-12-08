@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 PACIFIC = ZoneInfo("America/Los_Angeles")
 GAUGE_IDS = ["SACC1", "CLSC1", "CLAC1", "TISC1", "FMWC1", "VONC1", "RVBC1", "SAMC1", "MRYC1", "GRIC1", "YWPC1", "FBLC1", "NCOC1", "MHBC1", "MCNC1", "OBBC1", "MSGC1", "PATC1", "VNSC1", "MOSC1", "MDSC1", "TRCC1", "FARC1", "APCC1", "SHEC1", "NVRC1", "BRWC1", "CEMC1", "WOOC1", "HEAC1", "GUEC1", "HOPC1", "CLKC1", "WWBC1", "THTC1", "POHC1", "HPIC1"]
 TIMEOUT = 30
-TEST_MODE = True #Numbers in row 45
+TEST_MODE = False #Numbers in row 45
 
 # Fields listed in the requested CSV format.
 headers = [
