@@ -10,11 +10,16 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+
     steps:
       - uses: actions/checkout@v4
 
@@ -22,11 +27,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests pillow
-      - run: python build_fcst-obs_kmz.py
+      - name: Install dependencies
+        run: python -m pip install requests pillow
+
+      - name: Build KMZ files
+        run: python build_fcst-obs_kmz.py
+
+      - name: Verify site output
+        run: |
+          find site -maxdepth 2 -type f -print
+          test -n "$(find site -type f -print -quit)"
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: site
-      - uses: actions/deploy-pages@v4
+          path: site/
+
+      - name: Deploy Pages
+        uses: actions/deploy-pages@v4
