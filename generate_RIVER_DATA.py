@@ -84,6 +84,7 @@ def csv_time(value):
 
     local_dt = dt.astimezone(PACIFIC)
     time_text = local_dt.strftime("%I %p").lstrip("0")
+    time_text = time_text[:-2] + time_text[-2]  # "3 PM" → "3 P"
     return f"{local_dt.strftime('%a')} {time_text}"
 
 
