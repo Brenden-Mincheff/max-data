@@ -43,14 +43,14 @@ for offset in range(6, 97, 6):
 
 # Example test values. These are applied to every gauge when TEST_MODE is True.
 forecast_overrides = {
-    6:  {"stage": 44.1, "flow": 3400},
-    12: {"stage": 51.6, "flow": 3800},
-    18: {"stage": 54.6, "flow": 3650},
-    24: {"stage": 55.6, "flow": 3650},
-    30: {"stage": 39.0, "flow": 3650},
-    36: {"stage": 47.0, "flow": 3650},
-    42: {"stage": 48.0, "flow": 3650},
-    48: {"stage": 53.4, "flow": 3650},
+    6:  {"stage": 0.0, "flow": 3400},
+    12: {"stage": 41.3, "flow": 3800},
+    18: {"stage": 45.0, "flow": 3650},
+    24: {"stage": 46.0, "flow": 3650},
+    30: {"stage": 76.2, "flow": 3650},
+    36: {"stage": 83.8, "flow": 3650},
+    42: {"stage": 87.6, "flow": 3650},
+    48: {"stage": 88.6, "flow": 3650},
 }
 
 
