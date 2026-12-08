@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
-GAUGE_IDS = ["SACC1", "SAMC1", "MHBC1"]
+GAUGE_IDS = ["SACC1", "SAMC1", "MHBC1", "RVBC1"]
 TIMEOUT = 30
 TEST_MODE = False #Numbers in row 45
 
