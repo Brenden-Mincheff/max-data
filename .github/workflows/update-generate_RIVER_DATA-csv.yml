@@ -2,7 +2,7 @@ name: Update CNRFC Gauge Data
 
 on:
   schedule:
-    - cron: "2,32 * * * *"
+    - cron: "7,23,37,53 * * * *"
   workflow_dispatch:
 
 permissions:
