@@ -324,6 +324,8 @@ for gauge_id in GAUGE_IDS:
     except Exception as exc:
         print(f"Could not fetch {gauge_id}: {exc}")
 
+print("Rows being written:", [row["LocationID"] for row in rows])
+
 if not rows:
     raise RuntimeError("No gauge rows were fetched; CSV files were not written.")
 
