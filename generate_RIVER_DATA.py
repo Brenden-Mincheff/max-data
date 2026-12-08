@@ -102,6 +102,9 @@ def usable_number(value):
 
     return number
 
+def usable_stage(value):
+    number = usable_number(value)
+    return round(number, 1) if number != "" else ""
 
 def stage_code_and_description(stage, flood_categories):
     """Derive a stage category from the gauge's flood thresholds."""
@@ -194,13 +197,13 @@ def build_row(gauge_id):
     # Use the newest observed record, falling back to metadata status if needed.
     if observed_records:
         obs_dt, obs_item = observed_records[-1]
-        obs_stage = usable_number(obs_item.get("primary"))
+        obs_stage = usable_stage(obs_item.get("primary"))
         obs_flow = usable_number(obs_item.get("secondary"))
         obs_time = obs_dt
     else:
         obs_status = metadata.get("status", {}).get("observed", {})
         obs_time = parse_time(obs_status.get("validTime"))
-        obs_stage = usable_number(obs_status.get("primary"))
+        obs_stage = usable_stage(obs_status.get("primary"))
         obs_flow = usable_number(obs_status.get("secondary"))
 
     if obs_time is None:
@@ -250,7 +253,7 @@ def build_row(gauge_id):
     forecast_with_stages = []
 
     for dt, item in forecast_by_time.items():
-        stage = usable_number(item.get("primary"))
+        stage = usable_stage(item.get("primary"))
         if stage != "":
             forecast_with_stages.append((dt, item, stage))
 
@@ -304,7 +307,7 @@ def build_row(gauge_id):
             current_stage = None
         else:
             valid_time = csv_time(matched_dt)
-            stage_value = usable_number(item.get("primary"))
+            stage_value = usable_stage(item.get("primary"))
             flow_value = usable_number(item.get("secondary"))
             current_stage = stage_value if stage_value != "" else None
 
