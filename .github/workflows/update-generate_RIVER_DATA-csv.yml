@@ -38,6 +38,15 @@ jobs:
 
       - name: Generate CSV
         run: python ./generate_RIVER_DATA.py
+        
+      - name: Show generated CSV rows
+        run: |
+          python - <<'PY'
+          import csv
+          with open("public/CNRFC_data_latest.csv", newline="", encoding="utf-8") as f:
+              for row in csv.DictReader(f):
+                  print(row["LocationID"], row["LocationName"])
+          PY
 
       - name: Commit updated CSV
         run: |
