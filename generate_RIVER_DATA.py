@@ -174,6 +174,14 @@ def build_row(gauge_id):
     observed_series = fetch_series(f"{base_url}/stageflow/observed")
     forecast_series = fetch_series(f"{base_url}/stageflow/forecast")
 
+    print(
+        f"{gauge_id}: stageflow={len(stageflow)}, "
+        f"observed={len(observed_series)}, "
+        f"forecast={len(forecast_series)}, "
+        f"forecast samples="
+        f"{[item.get('validTime') for item in forecast_series[:5]]}"
+    )
+
     # The combined stageflow endpoint may contain both series; use it as a fallback.
     if not observed_series:
         observed_series = stageflow
@@ -235,6 +243,9 @@ def build_row(gauge_id):
                 "secondary": values.get("flow"),
             }
 
+    # Make the test overrides available to the forecast-block matcher too.
+    forecast_records = sorted(forecast_by_time.items(), key=lambda pair: pair[0])
+
     # Find the forecast crest from available forecast stages.
     forecast_with_stages = []
 
@@ -272,10 +283,19 @@ def build_row(gauge_id):
     # Populate the forecast groups. Trend compares each stage with the
     # preceding 6-hour target; the first trend compares against observed stage.
     previous_stage = obs_stage if obs_stage != "" else None
-
+    
     for offset in range(6, 97, 6):
         target_time = obs_time + timedelta(hours=offset)
-        item = forecast_by_time.get(target_time)
+        match = min(
+            forecast_records,
+            key=lambda pair: abs((pair[0] - target_time).total_seconds()),
+            default=None,
+        )
+
+        if match is None or abs((match[0] - target_time).total_seconds()) > 2 * 3600:
+            item = None
+        else:
+            matched_dt, item = match
 
         if item is None:
             valid_time = ""
@@ -283,7 +303,7 @@ def build_row(gauge_id):
             flow_value = ""
             current_stage = None
         else:
-            valid_time = csv_time(target_time)
+            valid_time = csv_time(matched_dt)
             stage_value = usable_number(item.get("primary"))
             flow_value = usable_number(item.get("secondary"))
             current_stage = stage_value if stage_value != "" else None
